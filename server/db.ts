@@ -61,6 +61,7 @@ const authTables = [
   "invitations",
   "session_workspaces",
   "learning_progress",
+  "career_progress",
   "recovery_codes",
   "schema_migrations",
 ];

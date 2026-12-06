@@ -1,3 +1,4 @@
+import { registerCareerRoutes } from "./career.js";
 import { registerScheduleRoutes } from "./schedule.js";
 import {
   sessionUser,
@@ -445,6 +446,7 @@ app.get("/api/me", requireAuth, async (req, res) => {
   });
 });
 registerWorkspaceRoutes(app, requireAuth, tenant, applicationUrl);
+registerCareerRoutes(app, requireAuth);
 registerScheduleRoutes(app, requireAuth, tenant);
 app.use("/api/projects", requireAuth, tenant);
 app.get("/api/projects", async (req, res) => {

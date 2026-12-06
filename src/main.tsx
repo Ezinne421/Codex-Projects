@@ -14,6 +14,7 @@ import React, { useEffect, useState, Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
 import {
   BookOpen,
+  Briefcase,
   LayoutDashboard,
   FolderKanban,
   Sparkles,
@@ -51,6 +52,7 @@ import {
   Clock,
   HelpCircle,
 } from "lucide-react";
+const CareerStudio = lazy(() => import("./CareerStudio"));
 const KnowledgeCentre = lazy(() => import("./KnowledgeCentre"));
 const FinanceChart = lazy(() => import("./FinanceChart"));
 import { api, today, money, type Bundle, type Project } from "./api";
@@ -79,6 +81,7 @@ const nav = [
   ["Reports & Documents", FileText],
   ["Templates", Layers],
   ["Knowledge Centre", BookOpen],
+  ["Career Studio", Briefcase],
   ["Team & access", Users],
   ["Inbox", Bell],
 ] as const;
@@ -154,12 +157,7 @@ function Logo() {
           <path fill="currentColor" d="M5 34V8h7l12 17V8h7v26h-7L12 17v17z" />
         </svg>
       </span>
-      <span>
-        Next Mile
-        <span className="logo-sub">
-          TURN PLANS INTO PROGRESS <i />
-        </span>
-      </span>
+      <span>Next Mile</span>
     </span>
   );
 }
@@ -879,10 +877,8 @@ function App() {
               <span className="art-icon">
                 <Leaf size={19} />
               </span>
-              <h4>Built for your next big idea.</h4>
-              <p>A clear plan is the first step towards lasting impact.</p>
               <button onClick={() => createProject()}>
-                Let’s get started <ArrowUpRight size={15} />
+                New project <ArrowUpRight size={15} />
               </button>
             </div>
             <div className="sidebar-bottom">
@@ -1710,12 +1706,7 @@ function App() {
                 <>
                   <div className="page-heading">
                     <div>
-                      <div className="eyebrow">YOUR WORK, MOVING FORWARD</div>
-                      <h1>
-                        Welcome back, {user.name.split(" ")[0]}{" "}
-                        <span className="wave">✦</span>
-                      </h1>
-                      <p>Here’s the bigger picture of your projects today.</p>
+                      <h1>Welcome back, {user.name.split(" ")[0]}</h1>
                     </div>
                     <button
                       className="button primary"
@@ -1813,17 +1804,9 @@ function App() {
                         </>
                       ) : (
                         <div className="chart-empty">
-                          <div className="empty-bars">
-                            {[35, 62, 47, 85, 61, 100, 76].map((h, i) => (
-                              <span key={i} style={{ height: h }} />
-                            ))}
-                          </div>
-                          <h3>Make every number count</h3>
-                          <p>
-                            Your budget and actual expenditure chart will appear
-                            <br />
-                            when you add financial records.
-                          </p>
+                          <Wallet size={26} aria-hidden="true" />
+                          <h3>No financial records yet</h3>
+                          <p>Add project budgets or expenses to see them here.</p>
                           <button
                             className="text-link"
                             onClick={() => navigate("Budget & Finance")}
@@ -1916,7 +1899,7 @@ function App() {
                           <span>
                             <CheckCircle2 size={29} />
                           </span>
-                          <h3>A little clarity goes a long way.</h3>
+                          <h3>No urgent items</h3>
                           <p>
                             {projects.length
                               ? "No overdue tasks or high-scoring open risks in your records."
@@ -1950,7 +1933,6 @@ function App() {
                   <section className="panel">
                     <PanelHead
                       title="Your projects"
-                      subtitle="A clear view of the work that matters."
                       action="View all projects"
                       onClick={() => navigate("My Projects")}
                     />
@@ -1961,12 +1943,8 @@ function App() {
                       <Sparkles size={23} />
                     </div>
                     <div>
-                      <span className="eyebrow">LESS ADMIN. MORE IMPACT.</span>
-                      <h3>A great project starts with a clear plan.</h3>
-                      <p>
-                        Turn your next idea into a structured, editable project
-                        plan.
-                      </p>
+                      <h3>Draft a project plan</h3>
+                      <p>Use the AI planner to create an editable first draft.</p>
                     </div>
                     <button
                       className="button secondary"
@@ -1988,6 +1966,10 @@ function App() {
                     if (p) open(p, "Team & discussion");
                   }}
                 />
+              ) : view === "Career Studio" ? (
+                <Suspense fallback={<p>Loading Career Studio…</p>}>
+                  <CareerStudio key={user.id} userId={user.id} />
+                </Suspense>
               ) : view === "Knowledge Centre" ? (
                 <Suspense fallback={<p>Loading reference library…</p>}>
                   <KnowledgeCentre
@@ -2257,13 +2239,6 @@ function App() {
                   </section>
                 </>
               )}
-              <div className="workspace-footer">
-                <span>
-                  <span className="status-dot" /> A little structure. A lot of
-                  possibility.
-                </span>
-                <span>Turn plans into progress.</span>
-              </div>
             </main>
           </div>
         </div>

@@ -22,6 +22,16 @@ ALTER TABLE audit_logs ADD COLUMN details TEXT NOT NULL DEFAULT '{}';
 ];
 export const authMigrations: { version: number; sql: string }[] = [
   { version: 1, sql: "" },
+  {
+    version: 2,
+    sql: `CREATE TABLE IF NOT EXISTS career_progress(
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      section TEXT NOT NULL,
+      state TEXT NOT NULL,
+      version INTEGER NOT NULL DEFAULT 1,
+      PRIMARY KEY(user_id, section)
+    );`,
+  },
 ];
 export function migrateSqlite(db: any, migrations: typeof tenantMigrations) {
   db.exec("BEGIN IMMEDIATE");

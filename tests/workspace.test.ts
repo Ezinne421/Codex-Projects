@@ -577,3 +577,38 @@ test("workspace roles, invitations, project isolation, scheduling, reviews and r
     },
   );
 });
+
+test("career saves are private and reject stale or mismatched writes", async () => {
+  const first = await account("career-first@example.test");
+  const second = await account("career-second@example.test");
+  const ratings = { scope: 2, schedule: 3, risk: 0, stakeholders: 1 };
+  const update = {
+    userId: first.user.id,
+    version: 0,
+    data: { section: "skills", value: ratings },
+  };
+
+  await json("/career", "GET", undefined, "", 401);
+  assert.deepEqual(await json("/career", "PUT", update, first.cookie), {
+    value: ratings,
+    version: 1,
+  });
+  const replacement = {
+    ...update,
+    data: { ...update.data, value: { ...ratings, risk: 4 } },
+  };
+  await json("/career", "PUT", replacement, first.cookie, 409);
+  await json("/career", "PUT", replacement, second.cookie, 409);
+  assert.deepEqual(await json("/career", "GET", undefined, second.cookie), {
+    userId: second.user.id,
+    sections: {},
+  });
+  assert.deepEqual(
+    await json("/career", "PUT", { ...replacement, version: 1 }, first.cookie),
+    { value: { ...ratings, risk: 4 }, version: 2 },
+  );
+  assert.deepEqual(await json("/career", "GET", undefined, first.cookie), {
+    userId: first.user.id,
+    sections: { skills: { value: { ...ratings, risk: 4 }, version: 2 } },
+  });
+});

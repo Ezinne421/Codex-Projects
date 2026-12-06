@@ -1,4 +1,32 @@
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarRange,
+  UsersRound,
+  ClipboardCheck,
+} from "lucide-react";
+import "./home.css";
+
+const features = [
+  {
+    icon: CalendarRange,
+    title: "Plan and track delivery",
+    description:
+      "Build a schedule with dependencies, set a baseline and compare it with actual progress.",
+  },
+  {
+    icon: UsersRound,
+    title: "Coordinate your team",
+    description:
+      "Assign work, manage project access and keep decisions with the conversations that led to them.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Keep a record of changes",
+    description:
+      "Track costs against estimates, review documents and see what changed since the last approval.",
+  },
+];
+
 export default function PublicHome({
   onStart,
   onLearn,
@@ -9,39 +37,28 @@ export default function PublicHome({
   onTemplates: () => void;
 }) {
   return (
-    <main className="editorial-home">
-      <section className="editorial-hero">
-        <div className="hero-copy">
-          <div className="editorial-kicker">
-            <span className="editorial-square" /> NEXT MILE / PROJECTS & PEOPLE
-          </div>
+    <main className="home">
+      <section className="home-hero">
+        <div className="home-hero-copy">
           <h1>
-            Turn plans into
-            <br />
-            <em>progress.</em>
+            Turn plans into <em>progress.</em>
           </h1>
           <p>
-            A professional home for ambitious projects. Bring the plan, the
-            people and the decisions together — and keep getting better at the
-            work.
+            Plan projects, track budgets and keep your team up to date in one
+            workspace.
           </p>
-          <div className="hero-actions">
-            <button className="button primary" onClick={onStart}>
-              Start your first project
-              <ArrowUpRight size={18} />
+          <div className="home-actions">
+            <button className="button citrus" onClick={onStart}>
+              Start your first project{" "}
+              <ArrowRight size={17} aria-hidden="true" />
             </button>
-            <button className="editorial-link" onClick={onLearn}>
-              Explore the knowledge centre
-              <ArrowRight size={17} />
+            <button className="home-link" onClick={onLearn}>
+              Explore the knowledge centre{" "}
+              <ArrowRight size={16} aria-hidden="true" />
             </button>
-          </div>
-          <div className="hero-index">
-            <span>01 / PLAN WITH INTENT</span>
-            <span>02 / DELIVER TOGETHER</span>
-            <span>03 / KEEP LEARNING</span>
           </div>
         </div>
-        <div className="hero-visual">
+        <figure className="home-photo">
           <img
             src="/assets/project-fieldwork.jpg"
             alt="A construction team coordinating work on a building site"
@@ -49,164 +66,66 @@ export default function PublicHome({
             height="1000"
             fetchPriority="high"
           />
-          <div className="hero-image-caption">
-            <span>
-              ON THE GROUND.
-              <br />
-              MOVING FORWARD.
-            </span>
-            <span className="editorial-asterisk" aria-hidden="true">
-              <svg
-                viewBox="0 0 36 42"
-                width="48"
-                height="52"
-                aria-hidden="true"
-              >
-                <path
-                  fill="currentColor"
-                  d="M5 34V8h7l12 17V8h7v26h-7L12 17v17z"
-                />
-              </svg>
-            </span>
-          </div>
-          <div className="hero-photo-index">
-            THE PRACTICE OF PROGRESS — VOL. 01
-          </div>
-        </div>
+        </figure>
       </section>
-      <section className="editorial-facts" aria-label="Resources available">
-        <div>
-          <strong>738</strong>
-          <span>management definitions</span>
-        </div>
-        <div>
-          <strong>16</strong>
-          <span>editable project templates</span>
-        </div>
-        <div>
-          <strong>24</strong>
-          <span>practical learning lessons</span>
-        </div>
-        <p>
-          A working toolkit.
-          <br />
-          <em>A lasting capability.</em>
-        </p>
-      </section>
-      <section className="editorial-capabilities">
-        <header>
-          <span className="editorial-kicker">BUILT AROUND THE REAL WORK</span>
-          <h2>
-            From a good idea
-            <br />
-            to a well-run project.
-          </h2>
-          <p>
-            The foundations to plan clearly, work responsibly and make decisions
-            you can explain.
-          </p>
-        </header>
-        <div className="editorial-capability-list">
-          {[
-            [
-              "01",
-              "Give the plan a backbone.",
-              "Connect activities, clarify responsibilities, compare a schedule preview and capture the approved baseline.",
-            ],
-            [
-              "02",
-              "Put people in the picture.",
-              "Invite your team, set project access and keep assignments, discussion and decisions close to the work.",
-            ],
-            [
-              "03",
-              "Keep an honest record.",
-              "Track estimated and actual costs. Review documents, retain revisions and follow the history behind the decisions.",
-            ],
-          ].map(([n, title, text]) => (
-            <article key={n}>
-              <span>{n}</span>
-              <div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-              <ArrowUpRight size={22} />
+
+      <section className="home-capabilities">
+        <h2>Manage the work from start to finish</h2>
+        <div className="home-feature-list">
+          {features.map(({ icon: Icon, title, description }) => (
+            <article key={title}>
+              <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{description}</p>
             </article>
           ))}
         </div>
       </section>
-      <section className="editorial-learning">
-        <div className="learning-cover">
-          <span>
-            THE NEXT MILE
-            <br />
-            FIELD GUIDE
-          </span>
-          <strong>
-            Know more.
-            <br />
-            Do better.
-          </strong>
-          <div className="cover-lines" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
-          <span>PROJECTS · OPERATIONS · PEOPLE</span>
-        </div>
-        <div className="learning-editorial-copy">
-          <span className="editorial-kicker">
-            A CAREER IS A CONTINUING PRACTICE
-          </span>
-          <h2>
-            Keep your
-            <br />
-            <em>edge.</em>
-          </h2>
+
+      <section className="home-resources" aria-label="Resources available">
+        <article>
+          <h2>Knowledge Centre</h2>
           <p>
-            Refresh the fundamentals. Untangle unfamiliar concepts. Work through
-            practical decisions, then bring what you learn into your next
-            project.
+            Look up unfamiliar terms, work through scenarios and apply what you
+            learn to your projects.
           </p>
-          <button className="editorial-link" onClick={onLearn}>
-            Open the knowledge centre
-            <ArrowUpRight size={19} />
+          <dl>
+            <div>
+              <dt>Glossary definitions</dt>
+              <dd>738</dd>
+            </div>
+            <div>
+              <dt>Practical lessons</dt>
+              <dd>24</dd>
+            </div>
+          </dl>
+          <button className="home-link" onClick={onLearn}>
+            Open the knowledge centre{" "}
+            <ArrowRight size={16} aria-hidden="true" />
           </button>
-          <div className="editorial-resource-row">
-            <span>29 specialist topics</span>
-            <span>6 learning paths</span>
-            <span>48 scenario questions</span>
-          </div>
-        </div>
+        </article>
+        <article>
+          <h2>Project templates</h2>
+          <p>
+            Start with an editable charter, work plan, budget, risk register or
+            report.
+          </p>
+          <dl>
+            <div>
+              <dt>Editable templates</dt>
+              <dd>16</dd>
+            </div>
+          </dl>
+          <button className="home-link" onClick={onTemplates}>
+            Browse the templates <ArrowRight size={16} aria-hidden="true" />
+          </button>
+        </article>
       </section>
-      <section className="editorial-template-strip">
-        <span className="editorial-kicker">START WITH STRUCTURE</span>
-        <h2>
-          A blank page.
-          <br />
-          <em>A better starting point.</em>
-        </h2>
-        <p>
-          Charters, work plans, budgets, risk registers and reports. Choose a
-          structured template, add your context and make it your own.
-        </p>
-        <button className="button dark" onClick={onTemplates}>
-          Browse the templates
-          <ArrowUpRight size={18} />
-        </button>
-      </section>
-      <section className="editorial-closing">
-        <span>YOUR NEXT CHAPTER STARTS WITH THE WORK.</span>
-        <h2>
-          Build something
-          <br />
-          <em>worth delivering.</em>
-        </h2>
-        <button className="button citrus" onClick={onStart}>
-          Create your workspace
-          <ArrowUpRight size={18} />
+
+      <section className="home-closing">
+        <h2>Ready to plan your next project?</h2>
+        <button className="button primary" onClick={onStart}>
+          Create your workspace <ArrowRight size={17} aria-hidden="true" />
         </button>
       </section>
     </main>

@@ -3,6 +3,8 @@
 The design uses its own identity and layout. PMI is an inspiration for a
 professional editorial tone, not a source of copied branding or proprietary fonts.
 
+- Space Grotesk variable display font: Fontsource, SIL Open Font License.
+  Licence included in `public/assets/fonts/Space-Grotesk-OFL.txt`.
 - Manrope variable font: Google Fonts, SIL Open Font License. Licence included
   in `public/assets/fonts/Manrope-OFL.txt`.
 - Newsreader upright and italic variable fonts: Google Fonts, SIL Open Font
@@ -12,5 +14,5 @@ professional editorial tone, not a source of copied branding or proprietary font
   a bounded size and quality. Governed by the [Unsplash licence](https://unsplash.com/license).
   It is editorial imagery, not a claim that the depicted project uses this app.
 
-Assets are self-hosted. The standalone HTML embeds fonts and their licence text,
+Assets are self-hosted. The standalone HTML embeds its fonts and their licence text,
 so it does not need a third-party font service or network access for typography.

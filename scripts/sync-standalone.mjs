@@ -107,7 +107,7 @@ if (html.includes('<style id="premium-inline">'))
 else html = html.replace("</head>", () => premiumBlock + "\n</head>");
 const licenses =
   '<script id="embedded-font-licenses" type="text/plain">\n' +
-  ["Manrope-OFL.txt", "Newsreader-OFL.txt"]
+  ["Manrope-OFL.txt", "Newsreader-OFL.txt", "Space-Grotesk-OFL.txt"]
     .map((f) =>
       readFileSync("public/assets/fonts/" + f, "utf8").replace(/[ \t]+$/gm, ""),
     )

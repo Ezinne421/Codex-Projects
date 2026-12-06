@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { migrate } from "../server/db";
+import { authMigrations } from "../server/migrations";
+const currentVersion = Math.max(
+  ...authMigrations.map(({ version }) => version),
+);
 test("an up-to-date server schema does not run DDL during a cold start", async () => {
   const queries: string[] = [];
   await migrate(
@@ -9,7 +13,7 @@ test("an up-to-date server schema does not run DDL during a cold start", async (
         queries.push(sql);
         if (/to_regclass/.test(sql))
           return { rows: [{ relation: "schema_migrations" }] };
-        return { rows: [{ version: 1 }] };
+        return { rows: [{ version: currentVersion }] };
       },
     },
     "pm_ai_africa_auth",
@@ -29,7 +33,11 @@ test("a migration waiter rechecks readiness inside the transaction before making
         if (/to_regclass/.test(sql))
           return { rows: [{ relation: "schema_migrations" }] };
         if (/SELECT MAX/.test(sql))
-          return { rows: [{ version: ++checks === 1 ? 0 : 1 }] };
+          return {
+            rows: [
+              { version: ++checks === 1 ? currentVersion - 1 : currentVersion },
+            ],
+          };
         return { rows: [] };
       },
     },
