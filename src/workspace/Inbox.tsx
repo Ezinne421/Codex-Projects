@@ -29,9 +29,8 @@ export function Inbox({
   }, [user.org_id]);
   return (
     <section className="workspace-tools">
-      <header className="tool-heading">
-        <span className="eyebrow">YOUR WORK / INBOX</span>
-        <h1>What needs your attention.</h1>
+      <header className="tool-heading page-masthead">
+        <h1>Inbox</h1>
         <p>
           Assignments, mentions and review decisions for projects you can
           access.

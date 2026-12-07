@@ -44,7 +44,6 @@ import {
   Copy,
   Leaf,
   Building2,
-  Globe2,
   CheckCircle2,
   LoaderCircle,
   Target,
@@ -758,9 +757,7 @@ function App() {
     <>
       {!user ? (
         <>
-          <header
-            className={`public-header${!authMode && publicPage === "Home" ? " home-header" : ""}`}
-          >
+          <header className="public-header site-header">
             <button
               className="unstyled"
               onClick={() => {
@@ -781,6 +778,9 @@ function App() {
               ].map((p) => (
                 <button
                   key={p}
+                  aria-current={
+                    !authMode && publicPage === p ? "page" : undefined
+                  }
                   onClick={() => {
                     setPublicPage(p);
                     setAuthMode("");
@@ -886,6 +886,7 @@ function App() {
                 <button
                   key={name}
                   className={view === name ? "active" : ""}
+                  aria-current={view === name ? "page" : undefined}
                   onClick={() => navigate(name)}
                 >
                   <Icon size={19} />
@@ -989,7 +990,7 @@ function App() {
                   <button className="back-link" onClick={() => setSelected("")}>
                     <ChevronLeft size={15} /> All projects
                   </button>
-                  <div className="page-heading">
+                  <div className="page-heading page-masthead">
                     <div>
                       <div className="eyebrow">
                         {active.project.industry} · {active.project.currency}
@@ -1727,9 +1728,10 @@ function App() {
                 </>
               ) : view === "Dashboard" ? (
                 <>
-                  <div className="page-heading">
+                  <div className="page-heading page-masthead dashboard-masthead">
                     <div>
                       <h1>Welcome back, {user.name.split(" ")[0]}</h1>
+                      <p>{user.organisation}</p>
                     </div>
                     <button
                       className="button primary"
@@ -2401,11 +2403,10 @@ function PageTitle({
   onClick?: () => void;
 }) {
   return (
-    <div className="page-heading">
+    <div className="page-heading page-masthead">
       <div>
-        <div className="eyebrow">NEXT MILE</div>
         <h1>{title}</h1>
-        <p>{text}</p>
+        {text && <p>{text}</p>}
       </div>
       {action && (
         <button className="button primary" onClick={onClick}>
@@ -2578,31 +2579,18 @@ function Auth({
   const register = mode === "register";
   return (
     <main className="auth-wrap">
-      <div className="auth-aside">
-        <span className="eyebrow">IDEAS INTO IMPACT</span>
-        <h1>
-          Your next chapter
-          <br />
-          starts with a plan.
-        </h1>
-        <p>
-          A focused workspace for people turning plans into progress, wherever
-          the work takes them.
-        </p>
-        <Globe2 size={200} strokeWidth={0.7} />
-      </div>
+      <div className="auth-aside" aria-hidden="true" />
       <section className="auth-card">
-        <span className="eyebrow">NEXT MILE</span>
         <h1>
           {register
-            ? "Make space for great work."
+            ? "Create your workspace"
             : mode === "forgot"
-              ? "Let’s get you back in."
+              ? "Reset your password"
               : mode === "recover-code"
-                ? "Recover with your private kit."
+                ? "Recover with your private kit"
                 : mode === "reset"
-                  ? "Choose a new password."
-                  : "Good to have you back."}
+                  ? "Choose a new password"
+                  : "Sign in to Next Mile"}
         </h1>
         <p>
           {register
@@ -2950,16 +2938,38 @@ function PublicPage({
   };
   const [heading, items] = content[page] || content.Features;
   return (
-    <main className="public-page">
-      <span className="eyebrow">{page.toUpperCase()}</span>
-      <h1>{heading}</h1>
-      <div className="public-cards">
-        {items.map((text, i) => (
-          <article key={text}>
-            <span>{String(i + 1).padStart(2, "0")}</span>
-            <p>{text}</p>
-          </article>
-        ))}
+    <main className="public-page public-detail">
+      <header className="public-detail-header">
+        <p>{page}</p>
+        <h1>{heading}</h1>
+      </header>
+      <div
+        className={`public-cards${page === "FAQ" ? " public-questions" : ""}`}
+      >
+        {items.map((item) => {
+          if (page === "FAQ") {
+            const end = item.indexOf("?") + 1;
+            return (
+              <details key={item}>
+                <summary>
+                  {item.slice(0, end)}{" "}
+                  <ChevronDown size={18} aria-hidden="true" />
+                </summary>
+                <p>{item.slice(end).trim()}</p>
+              </details>
+            );
+          }
+          const separator =
+            page === "Features" || page === "Industries"
+              ? item.indexOf(":")
+              : -1;
+          return (
+            <article key={item}>
+              {separator >= 0 && <h2>{item.slice(0, separator)}</h2>}
+              <p>{item.slice(separator + 1).trim()}</p>
+            </article>
+          );
+        })}
       </div>
       <button className="button primary large" onClick={register}>
         Start your first project <ArrowUpRight size={17} />

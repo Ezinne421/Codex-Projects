@@ -140,11 +140,8 @@ export default function KnowledgeCentre({
   );
   return (
     <section className="knowledge-centre">
-      <div className="page-heading">
+      <div className="page-heading page-masthead">
         <div>
-          <span className="eyebrow">
-            A LITTLE KNOWLEDGE. A CLEARER WAY FORWARD.
-          </span>
           <h1>Knowledge Centre</h1>
           <p>
             Learn, practise and refresh your project and operations management

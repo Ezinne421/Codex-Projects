@@ -131,9 +131,8 @@ export default function Templates({
   };
   return (
     <div className="template-centre">
-      <div className="page-heading">
+      <div className="page-heading page-masthead">
         <div>
-          <div className="eyebrow">FROM A BLANK PAGE TO A CLEAR START</div>
           <h1>Project management templates</h1>
           <p>
             Choose a template, add context, then generate an editable draft. No

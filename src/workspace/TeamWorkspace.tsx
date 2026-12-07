@@ -47,9 +47,8 @@ export function TeamWorkspace({
   }
   return (
     <section className="workspace-tools">
-      <header className="tool-heading">
-        <span className="eyebrow">PEOPLE / WORKSPACE</span>
-        <h1>A team, with clear responsibilities.</h1>
+      <header className="tool-heading page-masthead">
+        <h1>Team & access</h1>
         <p>
           Workspace membership opens the door. Project access determines who can
           see and change each project.
