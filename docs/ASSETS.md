@@ -3,8 +3,10 @@
 The design uses its own identity and layout. PMI is an inspiration for a
 professional editorial tone, not a source of copied branding or proprietary fonts.
 
-- Space Grotesk variable display font: Fontsource, SIL Open Font License.
-  Licence included in `public/assets/fonts/Space-Grotesk-OFL.txt`.
+- Bricolage Grotesque and Geist variable fonts: Fontsource, SIL Open Font License.
+  Licences included in `public/assets/fonts/Bricolage-Grotesque-OFL.txt` and
+  `public/assets/fonts/Geist-OFL.txt`.
+- Rail station hero visual: generated editorial imagery of an imagined station.
 - Manrope variable font: Google Fonts, SIL Open Font License. Licence included
   in `public/assets/fonts/Manrope-OFL.txt`.
 - Newsreader upright and italic variable fonts: Google Fonts, SIL Open Font

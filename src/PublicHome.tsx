@@ -41,14 +41,15 @@ export default function PublicHome({
       <section className="home-hero">
         <div className="home-hero-copy">
           <h1>
-            Turn plans into <em>progress.</em>
+            Turn plans
+            <br /> into <em>progress.</em>
           </h1>
           <p>
             Plan projects, track budgets and keep your team up to date in one
             workspace.
           </p>
           <div className="home-actions">
-            <button className="button citrus" onClick={onStart}>
+            <button className="button primary" onClick={onStart}>
               Start your first project{" "}
               <ArrowRight size={17} aria-hidden="true" />
             </button>
@@ -60,10 +61,10 @@ export default function PublicHome({
         </div>
         <figure className="home-photo">
           <img
-            src="/assets/project-fieldwork.jpg"
-            alt="A construction team coordinating work on a building site"
-            width="780"
-            height="1000"
+            src="/assets/next-mile-station.webp"
+            alt=""
+            width="1440"
+            height="960"
             fetchPriority="high"
           />
         </figure>

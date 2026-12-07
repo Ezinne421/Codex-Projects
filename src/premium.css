@@ -1,8 +1,15 @@
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("/assets/fonts/space-grotesk.woff2") format("woff2");
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/bricolage-grotesque.woff2") format("woff2");
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Geist;
+  src: url("/assets/fonts/geist.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
@@ -27,8 +34,8 @@
   --citrus: #dbed84;
   --line: #dedbd6;
   --muted: #77717c;
-  --display-font: "Space Grotesk", Manrope, "Segoe UI", sans-serif;
-  font-family: Manrope, "Segoe UI", sans-serif;
+  --display-font: "Bricolage Grotesque", Geist, system-ui, sans-serif;
+  font-family: Geist, "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--paper);
   font-size: 14px;
@@ -50,7 +57,7 @@ button,
 input,
 textarea,
 select {
-  font-family: Manrope, "Segoe UI", sans-serif;
+  font-family: Geist, "Segoe UI", sans-serif;
 }
 button {
   font-weight: 600;

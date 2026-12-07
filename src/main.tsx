@@ -10,7 +10,7 @@ import {
   AccountReadiness,
 } from "./WorkspaceTools";
 import { weightedProgress } from "../shared/scheduling";
-import React, { useEffect, useState, Suspense, lazy } from "react";
+import React, { useEffect, useRef, useState, Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
 import {
   BookOpen,
@@ -59,6 +59,7 @@ import { api, today, money, type Bundle, type Project } from "./api";
 import "./styles.css";
 import "./premium.css";
 import "./themes.css";
+import "./finish.css";
 import Templates from "./Templates";
 import { documentTypes } from "../shared/templates";
 const industries = [
@@ -184,6 +185,24 @@ function App() {
     [busy, setBusy] = useState(false),
     [tab, setTab] = useState("Overview"),
     [currency, setCurrency] = useState("NGN");
+  const publicContent = useRef<HTMLDivElement>(null);
+  const workspaceContent = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const content = user ? workspaceContent.current : publicContent.current;
+    if (
+      !content ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const animation = content.animate(
+      [
+        { opacity: 0.45, translate: "0 6px" },
+        { opacity: 1, translate: "0 0" },
+      ],
+      { duration: 235, easing: "cubic-bezier(.22, 1, .36, 1)" },
+    );
+    return () => animation.cancel();
+  }, [user?.id, loading, view, selected, tab, publicPage, authMode]);
   const notify = (text: string) => {
     setToast(text);
     setTimeout(() => setToast(""), 4500);
@@ -739,7 +758,9 @@ function App() {
     <>
       {!user ? (
         <>
-          <header className="public-header">
+          <header
+            className={`public-header${!authMode && publicPage === "Home" ? " home-header" : ""}`}
+          >
             <button
               className="unstyled"
               onClick={() => {
@@ -785,39 +806,41 @@ function App() {
               </button>
             </div>
           </header>
-          {authMode ? (
-            <Auth
-              mode={authMode}
-              setMode={setAuthMode}
-              onSuccess={load}
-              recoveryConfigured={config.recoveryConfigured}
-            />
-          ) : publicPage === "Templates" ? (
-            <main className="public-knowledge">
-              <Templates
-                projects={[]}
-                onCreateProject={() => setAuthMode("register")}
-                onSaved={async () => {}}
+          <div ref={publicContent}>
+            {authMode ? (
+              <Auth
+                mode={authMode}
+                setMode={setAuthMode}
+                onSuccess={load}
+                recoveryConfigured={config.recoveryConfigured}
               />
-            </main>
-          ) : publicPage === "Knowledge Centre" ? (
-            <main className="public-knowledge">
-              <Suspense fallback={<p>Loading reference library…</p>}>
-                <KnowledgeCentre />
-              </Suspense>
-            </main>
-          ) : publicPage === "Home" ? (
-            <PublicHome
-              onStart={() => setAuthMode("register")}
-              onLearn={() => setPublicPage("Knowledge Centre")}
-              onTemplates={() => setPublicPage("Templates")}
-            />
-          ) : (
-            <PublicPage
-              page={publicPage}
-              register={() => setAuthMode("register")}
-            />
-          )}
+            ) : publicPage === "Templates" ? (
+              <main className="public-knowledge">
+                <Templates
+                  projects={[]}
+                  onCreateProject={() => setAuthMode("register")}
+                  onSaved={async () => {}}
+                />
+              </main>
+            ) : publicPage === "Knowledge Centre" ? (
+              <main className="public-knowledge">
+                <Suspense fallback={<p>Loading reference library…</p>}>
+                  <KnowledgeCentre />
+                </Suspense>
+              </main>
+            ) : publicPage === "Home" ? (
+              <PublicHome
+                onStart={() => setAuthMode("register")}
+                onLearn={() => setPublicPage("Knowledge Centre")}
+                onTemplates={() => setPublicPage("Templates")}
+              />
+            ) : (
+              <PublicPage
+                page={publicPage}
+                register={() => setAuthMode("register")}
+              />
+            )}
+          </div>
           <footer>
             <span>© {new Date().getFullYear()} Next Mile</span>
             <div>
@@ -949,7 +972,7 @@ function App() {
                 </div>
               </div>
             </header>
-            <main className="workspace-main">
+            <main className="workspace-main" ref={workspaceContent}>
               {error && (
                 <div className="alert error" role="alert">
                   {error}
@@ -1806,7 +1829,9 @@ function App() {
                         <div className="chart-empty">
                           <Wallet size={26} aria-hidden="true" />
                           <h3>No financial records yet</h3>
-                          <p>Add project budgets or expenses to see them here.</p>
+                          <p>
+                            Add project budgets or expenses to see them here.
+                          </p>
                           <button
                             className="text-link"
                             onClick={() => navigate("Budget & Finance")}
@@ -1944,7 +1969,9 @@ function App() {
                     </div>
                     <div>
                       <h3>Draft a project plan</h3>
-                      <p>Use the AI planner to create an editable first draft.</p>
+                      <p>
+                        Use the AI planner to create an editable first draft.
+                      </p>
                     </div>
                     <button
                       className="button secondary"

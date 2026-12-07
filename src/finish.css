@@ -1,0 +1,163 @@
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --surface-gloss: linear-gradient(
+    150deg,
+    var(--surface) 30%,
+    var(--surface-raised) 100%
+  );
+  --surface-shadow:
+    0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 14px 36px -24px color-mix(in srgb, var(--ink) 32%, transparent);
+}
+
+.home-header {
+  background: #100e1d;
+  color: #f6f1ff;
+  border-color: #ffffff20;
+  max-width: none;
+}
+
+div:has(> .home) + footer {
+  color: #c4bbd8;
+  background: #100e1d;
+  border-color: #ffffff20;
+}
+
+.home-header .logo,
+.home-header .quiet,
+.home-header nav button {
+  color: #eee9fa;
+}
+
+.home-header nav button:hover {
+  color: #fff;
+}
+
+.home-header .logo-symbol {
+  background: #c9b6ff;
+  color: #211630;
+  box-shadow:
+    inset 0 1px 0 #fff9,
+    0 0 16px #b395fc38;
+}
+
+.home-header .theme-trigger {
+  background: #221d34;
+  border: 1px solid #ffffff26;
+  color: #eee9fa;
+  border-radius: 9px;
+}
+
+.home-header .button.primary {
+  background: #cdbdfa linear-gradient(155deg, #fbf6ff, #cdbdfa);
+  color: #211630;
+  border: 1px solid #f8edff80;
+}
+
+.main-shell {
+  background:
+    radial-gradient(ellipse at top right, var(--accent-soft), transparent 65%)
+      100% 0 / 100% 27rem no-repeat,
+    var(--paper);
+}
+
+.app-header {
+  background: color-mix(in srgb, var(--surface-raised) 87%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.sidebar {
+  background: linear-gradient(
+    155deg,
+    var(--sidebar-raised),
+    var(--sidebar) 54%
+  );
+  border-inline-end: 1px solid var(--sidebar-line);
+}
+
+.workspace-main .panel,
+.workspace-main .stat,
+.career .career-card {
+  background: var(--surface-gloss);
+  box-shadow: var(--surface-shadow);
+}
+
+.workspace-main .stat.accent {
+  background: linear-gradient(155deg, var(--surface), var(--accent-soft));
+}
+
+.workspace-main .stat .stat-icon {
+  border-radius: 8px;
+}
+
+.button.primary {
+  background-image: linear-gradient(160deg, #ffffff24, transparent 68%);
+  border-radius: 9px;
+}
+
+.sidebar nav button.active {
+  background-image: linear-gradient(145deg, #ffffff65, transparent 90%);
+  box-shadow: inset 0 1px 0 #ffffff6b;
+}
+
+.career .career-intro {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 94% 8%, #674ca4, transparent 60%),
+    radial-gradient(ellipse at 60% 160%, #433778, transparent 65%), #181427;
+  box-shadow:
+    inset 0 1px 0 #ffffff33,
+    0 18px 36px -28px #30215499;
+}
+
+.career-intro h1 {
+  letter-spacing: -0.065em;
+}
+
+.career .career-nav {
+  background: var(--surface-gloss);
+  box-shadow: var(--surface-shadow);
+}
+
+.career-nav button[aria-current] {
+  background: var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  .sidebar nav button,
+  .career-nav button,
+  .home-link svg {
+    transition:
+      translate 180ms var(--ease-out),
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .button:active:not(:disabled) {
+    translate: 0 1px;
+  }
+
+  .home-link:hover svg {
+    translate: 4px 0;
+  }
+
+  .career > .career-work > div:not([hidden]) {
+    animation: settle-in 260ms var(--ease-out) both;
+  }
+}
+
+@keyframes settle-in {
+  from {
+    opacity: 0.35;
+    translate: 0 7px;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
